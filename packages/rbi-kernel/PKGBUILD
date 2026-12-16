@@ -11,7 +11,8 @@ optdepends=('qemu-system-x86: boot it (rb-term has a profile for this)'
             'edk2-ovmf: boot it with UEFI firmware')
 source=("rbi-kernel-$pkgver.iso::https://github.com/$_repo/releases/download/v$pkgver/rbi-kernel.iso"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
-sha256sums=('SKIP' 'SKIP')
+sha256sums=('cae7c74f1ec28cebce504b92889b13b293cc694927e17e6236c364c885af1e04'
+            '0acec77cf37d39a65ba0cf6ea9961e767bd71413f853820c1d466ce7a37b38ce')
 noextract=("rbi-kernel-$pkgver.iso")
 
 package() {

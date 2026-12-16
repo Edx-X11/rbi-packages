@@ -12,7 +12,7 @@ depends=('glibc')
 makedepends=('cmake')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/archive/refs/tags/$_tagprefix$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('6f883bd06e87ce002ae437a04c2cbaba68e99a04a6c2203b7432cfff8d2fc424')
 
 build() {
     cmake -S "Gromfetch-$_tagprefix$pkgver" -B build -DCMAKE_BUILD_TYPE=Release

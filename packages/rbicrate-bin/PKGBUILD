@@ -15,7 +15,11 @@ source=("rbicrate-app-$pkgver.jar::https://github.com/$_repo/releases/download/v
         "rbicrate-$pkgver.svg::https://raw.githubusercontent.com/$_repo/v$pkgver/packaging/icons/rbicrate.svg"
         "x-rbicrate-$pkgver.xml::https://raw.githubusercontent.com/$_repo/v$pkgver/packaging/linux/x-rbicrate.xml"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('791a407b85e4dc3b6dd3bfceb36d87c10d6ac0a90c1c96bc9e4a5a3c845cc537'
+            'ee03d53bcbe9325958744b3355398a629af2774f2e32bd198cffebc694325852'
+            '64095a5749eaed0c01a7ced28f0007b8fa0f4568173757a8fb6af3d6fe78be62'
+            '5c95b0ac7c57bbaea0c84603caedf723dc358dc187f616042167a950b7e1b506'
+            '0536be505510e783796bd3bc0262828c3b09aad5fb1ccc90a7446bdc685f3d18')
 noextract=("rbicrate-app-$pkgver.jar")
 
 package() {

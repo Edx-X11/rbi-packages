@@ -15,7 +15,7 @@ optdepends=('sddm: the RBiPlane login screen'
             'qt6-tools: qdbus6, for rbiplane wallpaper'
             'kwin-scripts-krohnkite: tiling with rbiplane tiling on (AUR)')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('9814df9921198529bda21cae85cfae04753c4f642388c8b29ed99a8d24bc8a95')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"

@@ -11,7 +11,10 @@ source=("EDX-Rose-$pkgver-all-ports.zip::https://github.com/$_repo/releases/down
         "edx-rose-$pkgver.json::https://github.com/$_repo/releases/download/v$pkgver/edx-rose.json"
         "EDXRose-$pkgver.colors::https://github.com/$_repo/releases/download/v$pkgver/EDXRose.colors"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('ec56160e1c241342e113b595450cfab8524b54e85c04f2e32dd9fe9fde2396cf'
+            'fb8fc0b5edbce937e31345c79925a806c63df7c2afb3dae7cc4c599a26802a9e'
+            'dd1a3e29f3c86fba13082e7c6cb424be2ddf87eb9852c468865a9258754513b5'
+            '0448b2edbb79f530064c68a7f18858fedcc3018aa7b5e758b1fd1a46ef60846c')
 
 package() {
     install -dm755 "$pkgdir/usr/share/edx-rose"

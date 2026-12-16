@@ -14,7 +14,10 @@ source=("edx-quill-$pkgver.jar::https://github.com/$_repo/releases/download/v$pk
         "edx-quill-$pkgver.desktop::https://raw.githubusercontent.com/$_repo/v$pkgver/packaging/linux/edx-quill.desktop"
         "edx-quill-$pkgver.png::https://raw.githubusercontent.com/$_repo/v$pkgver/docs/edx-quill-icon.png"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+sha256sums=('1e1209e6a2422beea369b02a1141796ef22159320300a0e39ea92f289b1ba957'
+            '3cbfa78390096b428550edfa0f3fa7b66cc6aff860c198407e167e737dfbddc6'
+            '81a6c45f44c6e52e7f7a81e1c6e915a6271d17d643ad1a33ce342da381f6ae20'
+            '7583a756518b4227d5a399fe4a2b5237d058ff6bf5c4fe74e1b7789c030482ac')
 noextract=("edx-quill-$pkgver.jar")
 
 package() {
