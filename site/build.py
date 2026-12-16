@@ -114,7 +114,7 @@ ol.steps li {{ margin-bottom: 1rem; }}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="./"><img src="rbi-packages.svg" width="26" height="26" alt=""> RBI packages</a>
-  <nav aria-label="Site"><a href="#add" aria-current="page">Add it</a><a href="#packages">Packages</a><a href="#how">How it works</a><a href="https://github.com/{REPO}">GitHub</a></nav>
+  <nav aria-label="Site"><a href="#add" aria-current="page">Add it</a><a href="#packages">Packages</a><a href="#how">How it works</a><a href="https://github.com/{REPO}/wiki">Wiki</a><a href="https://github.com/{REPO}">GitHub</a></nav>
   <span></span>
   <button class="theme" type="button" aria-label="Switch between dark and light" title="Dark / light">◐</button>
 </header>
