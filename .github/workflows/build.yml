@@ -68,6 +68,45 @@ jobs:
           path: out/packages.json
           if-no-files-found: ignore
 
+  verify:
+    # A fresh Arch Linux adds the published repository the way the README says, installs
+    # everything, and uses it.
+    needs: build
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Add the repository and install everything
+        run: |
+          cat >> /etc/pacman.conf <<EOF
+          [rbi]
+          SigLevel = Optional TrustAll
+          Server = https://github.com/${GITHUB_REPOSITORY}/releases/download/repo
+          EOF
+          pacman -Syu --noconfirm --needed jre-openjdk qemu-system-x86 >/dev/null
+          pacman -S --noconfirm rbi-desktop rbi-kernel >/dev/null
+          pacman -Sl rbi
+      - name: Use it
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -x
+          for p in rbi-desktop rbiplanede rb-term rbiscript-bin rbi-bin gromfetch edx-quill-bin rbicrate-bin edx-rose rbi-kernel; do
+            pacman -Q "$p"
+          done
+          gromfetch | grep -q "OS:"
+          rbis version
+          rbiplane version
+          test -f /usr/share/java/rbi/rbi.jar -a -x /usr/bin/rbi
+          test -f /usr/share/applications/edx-quill.desktop -a -f /usr/share/applications/rbicrate.desktop
+          test -f /usr/share/color-schemes/EDXRose.colors -a -f /usr/share/edx-rose/palette.json
+          useradd -m tester
+          runuser -u tester -- env HOME=/home/tester QT_QPA_PLATFORM=offscreen rb-term --list-profiles | tee /tmp/profiles
+          grep -q "RBI Kernel (QEMU)" /tmp/profiles
+          (sleep 100) | timeout 90 rbi-kernel > /tmp/kernel.log 2>&1 || true
+          sed 's/\x1b\[[0-9;]*m//g' /tmp/kernel.log | tail -n 12
+          grep -q "rbi> " /tmp/kernel.log
+
   site:
     needs: build
     runs-on: ubuntu-latest
