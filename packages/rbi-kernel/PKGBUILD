@@ -1,0 +1,25 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+_repo=Edx-X11/RBI-OS-
+pkgname=rbi-kernel
+pkgver=0.1.2
+pkgrel=1
+pkgdesc="The RBI Kernel, a kernel written in RBIScript, as a bootable ISO for QEMU, RB-Term and real PCs"
+arch=('any')
+url="https://os.etworks.xyz/"
+license=('MIT')
+optdepends=('qemu-system-x86: boot it (rb-term has a profile for this)'
+            'edk2-ovmf: boot it with UEFI firmware')
+source=("rbi-kernel-$pkgver.iso::https://github.com/$_repo/releases/download/v$pkgver/rbi-kernel.iso"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
+sha256sums=('SKIP' 'SKIP')
+noextract=("rbi-kernel-$pkgver.iso")
+
+package() {
+    install -Dm644 "rbi-kernel-$pkgver.iso" "$pkgdir/usr/share/rbi-os/rbi-kernel.iso"
+    install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -dm755 "$pkgdir/usr/bin"
+    printf '%s\n' '#!/bin/sh' '# Boots the RBI Kernel in QEMU with its serial console in this terminal.' \
+        'exec qemu-system-x86_64 -M q35 -m 256M -display none -serial stdio -no-reboot -cdrom /usr/share/rbi-os/rbi-kernel.iso "$@"' \
+        > "$pkgdir/usr/bin/rbi-kernel"
+    chmod 755 "$pkgdir/usr/bin/rbi-kernel"
+}

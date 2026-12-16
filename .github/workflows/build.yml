@@ -1,0 +1,98 @@
+name: Build the repository
+
+# Every day, and on every change here: move packages to their projects' latest releases, fill in
+# checksums, build what's new in Arch Linux, and publish it to the "repo" release with the updated
+# database. Then rebuild packages.etworks.xyz from the database.
+on:
+  push:
+    branches: [main]
+    paths: ['packages/**', 'tools/**', 'site/**', '.github/workflows/build.yml']
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Rebuild every package, not just new versions
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: repo
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Tools
+        run: pacman -Syu --noconfirm --needed base-devel pacman-contrib git python github-cli >/dev/null
+      - uses: actions/checkout@v4
+      - name: Follow the projects' releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 tools/update.py --write | tee /tmp/changed
+          id builder >/dev/null 2>&1 || useradd -m builder
+          chown -R builder packages
+          for dir in packages/*/; do
+            name="$(basename "$dir")"
+            if grep -qx "$name" /tmp/changed || grep -q "'SKIP'" "$dir/PKGBUILD"; then
+              echo "Checksums for $name"
+              (cd "$dir" && runuser -u builder -- updpkgsums)
+            fi
+          done
+          chown -R root packages
+          git clean -fdxq packages      # the sources updpkgsums downloaded
+          git status --short
+          if [ -n "$(git status --porcelain packages)" ]; then
+            git add packages
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Update $(tr '\n' ' ' < /tmp/changed)checksums" -m "From each project's latest release."
+            git push -q
+          fi
+      - name: Build and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/build-repo.sh ${{ inputs.all && '--all' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: out/packages.json
+          if-no-files-found: ignore
+
+  site:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: out
+        continue-on-error: true
+      - name: Build the site
+        run: |
+          pip install --quiet markdown
+          python3 site/build.py --packages out/packages.json --out _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

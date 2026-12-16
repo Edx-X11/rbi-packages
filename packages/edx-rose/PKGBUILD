@@ -1,0 +1,23 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+_repo=Edx-X11/E_DX-Rose
+pkgname=edx-rose
+pkgver=1.0.1
+pkgrel=1
+pkgdesc="E_DX Rose: the RBIndustries palette, with themes for terminals, editors, desktops and apps"
+arch=('any')
+url="https://github.com/Edx-X11/E_DX-Rose"
+license=('MIT')
+source=("EDX-Rose-$pkgver-all-ports.zip::https://github.com/$_repo/releases/download/v$pkgver/EDX-Rose-$pkgver-all-ports.zip"
+        "edx-rose-$pkgver.json::https://github.com/$_repo/releases/download/v$pkgver/edx-rose.json"
+        "EDXRose-$pkgver.colors::https://github.com/$_repo/releases/download/v$pkgver/EDXRose.colors"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+package() {
+    install -dm755 "$pkgdir/usr/share/edx-rose"
+    cp -r --no-preserve=ownership apps design desktop editors engines mobile terminals tools web "$pkgdir/usr/share/edx-rose/" 2>/dev/null || true
+    find "$pkgdir/usr/share/edx-rose" -type d -exec chmod 755 {} + -o -type f -exec chmod 644 {} +
+    install -Dm644 "edx-rose-$pkgver.json" "$pkgdir/usr/share/edx-rose/palette.json"
+    install -Dm644 "EDXRose-$pkgver.colors" "$pkgdir/usr/share/color-schemes/EDXRose.colors"
+    install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

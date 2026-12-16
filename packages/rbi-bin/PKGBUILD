@@ -1,0 +1,24 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+_repo=Edx-X11/rbi
+pkgname=rbi-bin
+pkgver=2.1.11
+pkgrel=1
+pkgdesc="RBIndustries Archive (rbi): browse, verify and install RBI projects, data packs and .rbicrate files"
+arch=('any')
+url="https://github.com/Edx-X11/rbi"
+license=('MIT')
+depends=('java-runtime>=21')
+provides=('rbi')
+conflicts=('rbi')
+source=("rbi-$pkgver.jar::https://github.com/$_repo/releases/download/v$pkgver/rbi.jar"
+        "crate-$pkgver.png::https://github.com/$_repo/releases/download/v$pkgver/crate-256.png")
+sha256sums=('SKIP' 'SKIP')
+noextract=("rbi-$pkgver.jar")
+
+package() {
+    install -Dm644 "rbi-$pkgver.jar" "$pkgdir/usr/share/java/rbi/rbi.jar"
+    install -Dm644 "crate-$pkgver.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/rbi.png"
+    install -dm755 "$pkgdir/usr/bin"
+    printf '%s\n' '#!/bin/sh' 'exec java $RBI_JAVA_OPTS -jar /usr/share/java/rbi/rbi.jar "$@"' > "$pkgdir/usr/bin/rbi"
+    chmod 755 "$pkgdir/usr/bin/rbi"
+}

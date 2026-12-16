@@ -1,0 +1,29 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+_repo=Edx-X11/Gromfetch
+_tagprefix=gromfetchv
+pkgname=gromfetch
+pkgver=1.1
+pkgrel=1
+pkgdesc="A fast system info fetch in C, with the RBIndustries look"
+arch=('x86_64')
+url="https://github.com/Edx-X11/Gromfetch"
+license=('MIT')
+depends=('glibc')
+makedepends=('cmake')
+options=('!debug')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/archive/refs/tags/$_tagprefix$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -S "Gromfetch-$_tagprefix$pkgver" -B build -DCMAKE_BUILD_TYPE=Release
+    cmake --build build
+}
+
+check() {
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    install -Dm755 build/gromfetch "$pkgdir/usr/bin/gromfetch"
+    install -Dm644 "Gromfetch-$_tagprefix$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,32 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+_repo=Edx-X11/-RB-Term
+pkgname=rb-term
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="A terminal for Linux, Windows and the RBI Kernel, in E_DX Rose: tabs, splits, drop-down and glass"
+arch=('x86_64')
+url="https://term.etworks.xyz/"
+license=('MIT')
+depends=('qt6-base' 'qt6-svg' 'kwindowsystem' 'kglobalaccel')
+makedepends=('cmake' 'ninja')
+optdepends=('qemu-system-x86: the RBI Kernel (QEMU) profile'
+            'rbi-kernel: the RBI Kernel image for that profile'
+            'rbiscript-bin: the RBIScript profile'
+            'gromfetch: shown when the Shell profile opens')
+options=('!debug')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+        -DRBTERM_VERSION="$pkgver" -DRBTERM_BUILD_TESTS=ON
+    cmake --build build
+}
+
+check() {
+    ctest --test-dir build --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+}

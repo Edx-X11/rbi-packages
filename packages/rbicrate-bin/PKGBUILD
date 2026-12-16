@@ -1,0 +1,30 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+_repo=Edx-X11/rbicrate
+pkgname=rbicrate-bin
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="RBI Crate: open, verify, pack and compare self-verifying .rbicrate archives"
+arch=('any')
+url="https://github.com/Edx-X11/rbicrate"
+license=('MIT')
+depends=('java-runtime>=21' 'hicolor-icon-theme' 'shared-mime-info')
+provides=('rbicrate')
+conflicts=('rbicrate')
+source=("rbicrate-app-$pkgver.jar::https://github.com/$_repo/releases/download/v$pkgver/rbicrate-app-$pkgver.jar"
+        "rbicrate-$pkgver.desktop::https://raw.githubusercontent.com/$_repo/v$pkgver/packaging/linux/rbicrate.desktop"
+        "rbicrate-$pkgver.svg::https://raw.githubusercontent.com/$_repo/v$pkgver/packaging/icons/rbicrate.svg"
+        "x-rbicrate-$pkgver.xml::https://raw.githubusercontent.com/$_repo/v$pkgver/packaging/linux/x-rbicrate.xml"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+noextract=("rbicrate-app-$pkgver.jar")
+
+package() {
+    install -Dm644 "rbicrate-app-$pkgver.jar" "$pkgdir/usr/share/java/rbicrate/rbicrate.jar"
+    install -Dm644 "rbicrate-$pkgver.desktop" "$pkgdir/usr/share/applications/rbicrate.desktop"
+    install -Dm644 "rbicrate-$pkgver.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/rbicrate.svg"
+    install -Dm644 "x-rbicrate-$pkgver.xml" "$pkgdir/usr/share/mime/packages/rbicrate.xml"
+    install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -dm755 "$pkgdir/usr/bin"
+    printf '%s\n' '#!/bin/sh' 'exec java -jar /usr/share/java/rbicrate/rbicrate.jar "$@"' > "$pkgdir/usr/bin/rbicrate"
+    chmod 755 "$pkgdir/usr/bin/rbicrate"
+}

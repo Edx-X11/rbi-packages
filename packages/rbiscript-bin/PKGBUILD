@@ -1,0 +1,27 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+_repo=Edx-X11/RBIScript
+pkgname=rbiscript-bin
+pkgver=0.4.4
+pkgrel=1
+pkgdesc="RBIScript, the RBIndustries scripting language: rbis runs scripts, the REPL, and builds bare-metal programs"
+arch=('any')
+url="https://script.etworks.xyz/"
+license=('MIT')
+depends=('java-runtime>=21')
+optdepends=('pciutils: GPU detection (hw.gpu)'
+            'qemu-system-x86: rbis build --run'
+            'limine: rbis build for the limine target')
+provides=('rbiscript' 'rbis')
+conflicts=('rbiscript')
+source=("rbis-$pkgver.jar::https://github.com/$_repo/releases/download/v$pkgver/rbis.jar"
+        "LICENSE-$pkgver::https://github.com/$_repo/releases/download/v$pkgver/LICENSE")
+sha256sums=('SKIP' 'SKIP')
+noextract=("rbis-$pkgver.jar")
+
+package() {
+    install -Dm644 "rbis-$pkgver.jar" "$pkgdir/usr/share/java/rbiscript/rbis.jar"
+    install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -dm755 "$pkgdir/usr/bin"
+    printf '%s\n' '#!/bin/sh' 'exec java -Xss64m $RBIS_JAVA_OPTS -jar /usr/share/java/rbiscript/rbis.jar "$@"' > "$pkgdir/usr/bin/rbis"
+    chmod 755 "$pkgdir/usr/bin/rbis"
+}

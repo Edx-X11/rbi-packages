@@ -1,0 +1,5 @@
+out/
+_site/
+*.pkg.tar.zst
+packages/*/src/
+packages/*/pkg/
