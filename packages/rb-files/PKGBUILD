@@ -1,7 +1,7 @@
 # Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
 _repo=Edx-X11/RB-Files
 pkgname=rb-files
-pkgver=0.1.6
+pkgver=0.1.10
 pkgrel=1
 pkgdesc="A file manager for Linux, Windows and RBI OS, in E_DX Rose, that checks .rbicrate archives"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('rb-term: Open RB-Term here (F4)'
             'edx-quill-bin: Open in EDX Quill')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('83f856895a81fc95decee1e89e998e7adf2a8955b1a3fd706efb46cb0e99b5f1')
+sha256sums=('b0a4fe540b6a7d53bca10fc72bb0ef53b25872708fcbfb4d7d4a026668081929')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
