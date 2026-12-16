@@ -1,0 +1,11 @@
+name: Try ghcr archlinux
+on:
+  push:
+    branches: [try-ghcr]
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/archlinux/archlinux:latest
+    steps:
+      - run: pacman -V | head -3 && cat /etc/os-release | head -2
