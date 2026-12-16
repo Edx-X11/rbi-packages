@@ -2,12 +2,12 @@
 # Everything RBI on one install. Its version is this repository's own; bump pkgrel when the list changes.
 pkgname=rbi-desktop
 pkgver=0.1
-pkgrel=1
-pkgdesc="The RBI OS desktop: RBiPlaneDE, RB-Term, RBIScript, RBI tools and apps, in E_DX Rose"
+pkgrel=2
+pkgdesc="The RBI OS desktop: RBiPlaneDE, RB-Term, RB-Files, RBIScript, RBI tools and apps, in E_DX Rose"
 arch=('any')
 url="https://packages.etworks.xyz/"
 license=('MIT')
-depends=('rbiplanede' 'rb-term' 'rbiscript-bin' 'rbi-bin' 'gromfetch' 'edx-quill-bin' 'rbicrate-bin' 'edx-rose')
+depends=('rbiplanede' 'rb-term' 'rb-files' 'rbiscript-bin' 'rbi-bin' 'gromfetch' 'edx-quill-bin' 'rbicrate-bin' 'edx-rose')
 optdepends=('rbi-kernel: the RBI Kernel image, for QEMU and RB-Term'
             'sddm: the RBiPlane login screen'
             'plymouth: the RBiPlane boot splash')

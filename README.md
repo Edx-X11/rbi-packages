@@ -32,6 +32,7 @@ from that project's own release.
 | `rbi-desktop` | all of the below (the kernel image is optional) | this repository |
 | `rbiplanede` | rose glass for KDE Plasma 6: themes, window frames, icons, wallpapers, login and boot screens | [RBiPlaneDE](https://github.com/Edx-X11/RBiPlaneDE), source |
 | `rb-term` | the terminal for Linux, Windows and the RBI Kernel | [RB-Term](https://github.com/Edx-X11/-RB-Term), built from source, tests run |
+| `rb-files` | the file manager, which checks `.rbicrate` archives | [RB-Files](https://github.com/Edx-X11/RB-Files), built from source, tests run |
 | `rbiscript-bin` | RBIScript and `rbis` | [RBIScript](https://github.com/Edx-X11/RBIScript), the released jar |
 | `rbi-bin` | the RBIndustries Archive, `rbi` | [rbi](https://github.com/Edx-X11/rbi), the released jar |
 | `gromfetch` | system info fetch, in C | [Gromfetch](https://github.com/Edx-X11/Gromfetch), built from source |

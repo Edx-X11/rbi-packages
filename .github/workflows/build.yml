@@ -91,7 +91,7 @@ jobs:
           QT_QPA_PLATFORM: offscreen
         run: |
           set -x
-          for p in rbi-desktop rbiplanede rb-term rbiscript-bin rbi-bin gromfetch edx-quill-bin rbicrate-bin edx-rose rbi-kernel; do
+          for p in rbi-desktop rbiplanede rb-term rb-files rbiscript-bin rbi-bin gromfetch edx-quill-bin rbicrate-bin edx-rose rbi-kernel; do
             pacman -Q "$p"
           done
           gromfetch | grep -q "OS:"
@@ -103,6 +103,7 @@ jobs:
           useradd -m tester
           runuser -u tester -- env HOME=/home/tester QT_QPA_PLATFORM=offscreen rb-term --list-profiles | tee /tmp/profiles
           grep -q "RBI Kernel (QEMU)" /tmp/profiles
+          rb-files --version
           (sleep 100) | timeout 90 rbi-kernel > /tmp/kernel.log 2>&1 || true
           sed 's/\x1b\[[0-9;]*m//g' /tmp/kernel.log | tail -n 12
           grep -q "rbi> " /tmp/kernel.log

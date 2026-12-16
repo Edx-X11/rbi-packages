@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO = "Edx-X11/rbi-packages"
 SITE_URL = "https://packages.etworks.xyz/"
 SERVER = f"https://github.com/{REPO}/releases/download/repo"
-ICONS = {"rbiplanede": "rbiplanede", "rb-term": "rb-term", "rbiscript-bin": "rbiscript", "rbi-bin": "rbi-archive",
+ICONS = {"rbiplanede": "rbiplanede", "rb-term": "rb-term", "rb-files": "rb-files", "rbiscript-bin": "rbiscript", "rbi-bin": "rbi-archive",
          "gromfetch": "gromfetch", "edx-quill-bin": "edx-quill", "rbicrate-bin": "rbicrate", "edx-rose": "edx-rose",
          "rbi-kernel": "rbi-kernel", "rbi-desktop": "rbi-os"}
 
@@ -123,7 +123,7 @@ ol.steps li {{ margin-bottom: 1rem; }}
   <div class="hero-text">
     <p class="eyebrow">RBIndustries · RBI OS</p>
     <h1>Everything RBI, from pacman.</h1>
-    <p class="lede">A package repository for Arch Linux and CachyOS: RBiPlaneDE, RB-Term, RBIScript, the RBI tools and
+    <p class="lede">A package repository for Arch Linux and CachyOS: RBiPlaneDE, RB-Term, RB-Files, RBIScript, the RBI tools and
     apps, and the RBI Kernel. Built by GitHub Actions from each project's latest release, every day.</p>
     <div class="actions"><a class="btn" href="#add">Add it</a><a class="btn ghost" href="#packages">See the packages</a></div>
     <p class="small">{esc(status)}</p>
@@ -188,7 +188,7 @@ def main() -> None:
             packages = None
     if not packages:
         packages = from_pkgbuilds()
-    order = ["rbi-desktop", "rbiplanede", "rb-term", "rbiscript-bin", "rbi-kernel"]
+    order = ["rbi-desktop", "rbiplanede", "rb-term", "rb-files", "rbiscript-bin", "rbi-kernel"]
     packages.sort(key=lambda p: (order.index(p["name"]) if p["name"] in order else len(order), p["name"]))
 
     out = Path(args.out)

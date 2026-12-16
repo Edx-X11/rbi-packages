@@ -10,7 +10,7 @@ Server = https://github.com/Edx-X11/rbi-packages/releases/download/repo
 ```
 
 ```sh
-sudo pacman -Sy rbi-desktop     # everything, or pick: rbiplanede rb-term rbiscript-bin rbi-bin gromfetch edx-quill-bin rbicrate-bin edx-rose rbi-kernel
+sudo pacman -Sy rbi-desktop     # everything, or pick: rbiplanede rb-term rb-files rbiscript-bin rbi-bin gromfetch edx-quill-bin rbicrate-bin edx-rose rbi-kernel
 ```
 
 The packages aren't signed yet, which is why SigLevel says Optional TrustAll; each one is built by GitHub Actions from the PKGBUILDs in this repository. See https://packages.etworks.xyz/ for the list.
