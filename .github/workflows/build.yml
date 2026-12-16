@@ -29,7 +29,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: archlinux:latest
+      image: ghcr.io/archlinux/archlinux:latest
     steps:
       - name: Tools
         run: pacman -Syu --noconfirm --needed base-devel pacman-contrib git python github-cli >/dev/null
@@ -74,7 +74,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     container:
-      image: archlinux:latest
+      image: ghcr.io/archlinux/archlinux:latest
     steps:
       - name: Add the repository and install everything
         run: |
