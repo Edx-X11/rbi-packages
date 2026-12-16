@@ -15,7 +15,7 @@ optdepends=('rb-term: Open RB-Term here (F4)'
             'edx-quill-bin: Open in EDX Quill')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('43229b41935882c2ce41d30f6eb2eaacc54eca36d3406c467d86a10274c87abd')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
