@@ -1,0 +1,32 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+# The app is the release's .deb (a Tauri app); the terminal edition is its own small program.
+_repo=Edx-X11/Daily-Baa
+pkgname=daily-baa-bin
+pkgver=2.0.0
+pkgrel=1
+pkgdesc="Daily Baa: one sheep a day, hiding behind a number from 1 to 100. The app and the terminal edition, in E_DX Rose"
+arch=('x86_64')
+url="https://guess.etworks.xyz/"
+license=('MIT')
+depends=('webkit2gtk-4.1' 'gtk3' 'hicolor-icon-theme')
+provides=('daily-baa')
+conflicts=('daily-baa')
+source=("Daily-Baa-$pkgver-linux-amd64.deb::https://github.com/$_repo/releases/download/v$pkgver/Daily-Baa-$pkgver-linux-amd64.deb"
+        "daily-baa-terminal-$pkgver::https://github.com/$_repo/releases/download/v$pkgver/Daily-Baa-$pkgver-terminal-linux-x86_64"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
+sha256sums=('c3f1592c1ba95b6012130009ed420fbf708e804fe475212516ab170d15e7de90'
+            '6c1c15ebf764f3e9aaabee1e9aad6499d58da9716471b8ec7f77178976bc7568'
+            '7583a756518b4227d5a399fe4a2b5237d058ff6bf5c4fe74e1b7789c030482ac')
+noextract=("Daily-Baa-$pkgver-linux-amd64.deb")
+
+package() {
+    mkdir -p deb
+    bsdtar -xf "Daily-Baa-$pkgver-linux-amd64.deb" -C deb
+    bsdtar -xf deb/data.tar.* -C "$pkgdir"
+    # a desktop file name without a space, as Arch's tools prefer
+    if [ -f "$pkgdir/usr/share/applications/Daily Baa.desktop" ]; then
+        mv "$pkgdir/usr/share/applications/Daily Baa.desktop" "$pkgdir/usr/share/applications/daily-baa.desktop"
+    fi
+    install -Dm755 "daily-baa-terminal-$pkgver" "$pkgdir/usr/bin/daily-baa-terminal"
+    install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

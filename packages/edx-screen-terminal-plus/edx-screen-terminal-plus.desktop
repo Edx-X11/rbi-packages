@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=EDX Screen Terminal Plus
+GenericName=Minecraft server panel
+Comment=Run a Minecraft server from a web panel in E_DX Rose
+Exec=edx-terminal
+Icon=edx-screen-terminal-plus
+Terminal=true
+Categories=Game;Network;
+Keywords=minecraft;server;panel;paper;fabric;

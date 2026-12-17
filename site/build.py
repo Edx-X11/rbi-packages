@@ -21,7 +21,8 @@ SITE_URL = "https://packages.etworks.xyz/"
 SERVER = f"https://github.com/{REPO}/releases/download/repo"
 ICONS = {"rbiplanede": "rbiplanede", "rb-term": "rb-term", "rb-files": "rb-files", "rbiscript-bin": "rbiscript", "rbi-bin": "rbi-archive",
          "gromfetch": "gromfetch", "edx-quill-bin": "edx-quill", "rbicrate-bin": "rbicrate", "edx-rose": "edx-rose",
-         "rbi-kernel": "rbi-kernel", "rbi-desktop": "rbi-os"}
+         "rbi-kernel": "rbi-kernel", "rbi-desktop": "rbi-os", "daily-baa-bin": "daily-baa",
+         "edx-live-weather": "edx-live-weather", "edx-screen-terminal-plus": "edx-screen-terminal-plus"}
 
 
 def esc(s) -> str:

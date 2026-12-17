@@ -83,15 +83,17 @@ jobs:
           SigLevel = Optional TrustAll
           Server = https://github.com/${GITHUB_REPOSITORY}/releases/download/repo
           EOF
-          pacman -Syu --noconfirm --needed jre-openjdk qemu-system-x86 >/dev/null
+          pacman -Syu --noconfirm --needed jre-openjdk qemu-system-x86 desktop-file-utils >/dev/null
           pacman -S --noconfirm rbi-desktop rbi-kernel >/dev/null
+          pacman -S --noconfirm daily-baa-bin edx-live-weather edx-screen-terminal-plus >/dev/null
           pacman -Sl rbi
       - name: Use it
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
           set -x
-          for p in rbi-desktop rbiplanede rb-term rb-files rbiscript-bin rbi-bin gromfetch edx-quill-bin rbicrate-bin edx-rose rbi-kernel; do
+          for p in rbi-desktop rbiplanede rb-term rb-files rbiscript-bin rbi-bin gromfetch edx-quill-bin rbicrate-bin edx-rose rbi-kernel \
+                   daily-baa-bin edx-live-weather edx-screen-terminal-plus; do
             pacman -Q "$p"
           done
           gromfetch | grep -q "OS:"
@@ -104,6 +106,14 @@ jobs:
           runuser -u tester -- env HOME=/home/tester QT_QPA_PLATFORM=offscreen rb-term --list-profiles | tee /tmp/profiles
           grep -q "RBI Kernel (QEMU)" /tmp/profiles
           rb-files --version
+          # the other apps: the weather board, the Minecraft panel (and its service), Daily Baa
+          edx-weather --version
+          edx-terminal --version
+          test -f /usr/lib/edx-screen-terminal-plus/PACKAGED -a -f /usr/lib/systemd/system/edx-terminal@.service
+          systemd-analyze verify /usr/lib/systemd/system/edx-terminal@.service 2>&1 | grep -v "Failed to prepare filename\|not found" || true
+          test -x /usr/bin/daily-baa -a -x /usr/bin/daily-baa-terminal -a -f /usr/share/applications/daily-baa.desktop
+          ldd /usr/bin/daily-baa | grep -c "not found" | grep -qx 0
+          desktop-file-validate /usr/share/applications/daily-baa.desktop /usr/share/applications/edx-screen-terminal-plus.desktop || true
           (sleep 100) | timeout 90 rbi-kernel > /tmp/kernel.log 2>&1 || true
           sed 's/\x1b\[[0-9;]*m//g' /tmp/kernel.log | tail -n 12
           grep -q "rbi> " /tmp/kernel.log

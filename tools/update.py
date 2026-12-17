@@ -25,15 +25,28 @@ def field(text: str, name: str) -> str | None:
     return m.group(2) if m else None
 
 
-def latest_tag(repo: str) -> str | None:
-    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases/latest",
+def api(path: str):
+    req = urllib.request.Request(f"https://api.github.com/{path}",
                                  headers={"Accept": "application/vnd.github+json", "User-Agent": "rbi-packages"})
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     if token:
         req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def latest_tag(repo: str, prefix: str = "v") -> str | None:
+    """The newest release tagged <prefix><version>. A project that also releases other things (VRChat
+    packages, say) can have those as its "latest" release, so look further down the list if need be."""
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r).get("tag_name")
+        tag = api(f"repos/{repo}/releases/latest").get("tag_name")
+        if tag and tag.startswith(prefix) and VERSION_RE.match(tag[len(prefix):]):
+            return tag
+        for rel in api(f"repos/{repo}/releases?per_page=50"):
+            t = rel.get("tag_name") or ""
+            if not rel.get("draft") and not rel.get("prerelease") and t.startswith(prefix) and VERSION_RE.match(t[len(prefix):]):
+                return t
+        return tag
     except Exception as e:  # a project with no release yet, or the API being down, shouldn't stop the others
         print(f"  {repo}: couldn't read the latest release ({e})", file=sys.stderr)
         return None
@@ -57,10 +70,10 @@ def main() -> int:
         if not repo or not current:
             print(f"  {name}: no _repo, versioned by hand ({current})", file=sys.stderr)
             continue
-        tag = latest_tag(repo)
+        prefix = field(text, "_tagprefix") or "v"
+        tag = latest_tag(repo, prefix)
         if not tag:
             continue
-        prefix = field(text, "_tagprefix") or "v"
         if not tag.startswith(prefix) or not VERSION_RE.match(tag[len(prefix):]):
             print(f"  {name}: the latest tag {tag!r} isn't {prefix}<version>; left at {current}", file=sys.stderr)
             continue

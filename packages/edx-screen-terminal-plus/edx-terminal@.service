@@ -1,0 +1,20 @@
+# E_DX SCREEN TERMINAL PLUS for the Minecraft server in /srv/<user>, run as that user:
+#   sudo useradd -r -m -d /srv/minecraft minecraft
+#   sudo systemctl enable --now edx-terminal@minecraft
+#   journalctl -u edx-terminal@minecraft -f      (the address and the setup code)
+[Unit]
+Description=E_DX SCREEN TERMINAL PLUS for /srv/%i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=%i
+WorkingDirectory=/srv/%i
+ExecStart=/usr/bin/edx-terminal /srv/%i --no-open
+Restart=on-failure
+# SIGINT lets the panel stop Minecraft cleanly before it exits
+KillSignal=SIGINT
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

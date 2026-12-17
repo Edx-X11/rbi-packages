@@ -1,0 +1,65 @@
+name: Check packages
+
+# On a pull request (or a branch other than main): build each package the change touches, in a
+# fresh Arch Linux, and install it, so a broken PKGBUILD never reaches the published repository.
+on:
+  pull_request:
+    paths: ['packages/**', '.github/workflows/check.yml']
+  push:
+    branches-ignore: [main]
+    paths: ['packages/**', '.github/workflows/check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/archlinux/archlinux:latest
+    steps:
+      - name: Tools
+        run: pacman -Syu --noconfirm --needed base-devel git namcap >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Which packages changed
+        id: which
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          base=$(git merge-base HEAD origin/main)
+          changed=$(git diff --name-only "$base" HEAD -- packages | cut -d/ -f2 | sort -u | while read -r p; do [ -f "packages/$p/PKGBUILD" ] && echo "$p"; done)
+          echo "Changed: ${changed:-none}"
+          echo "packages=$(echo $changed)" >> "$GITHUB_OUTPUT"
+      - name: Build and install them
+        if: steps.which.outputs.packages != ''
+        run: |
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+          # rbi-desktop depends on the others: let pacman find them in the published repository
+          cat >> /etc/pacman.conf <<CONF
+          [rbi]
+          SigLevel = Optional TrustAll
+          Server = https://github.com/${GITHUB_REPOSITORY}/releases/download/repo
+          CONF
+          pacman -Sy >/dev/null
+          for p in ${{ steps.which.outputs.packages }}; do
+            echo "::group::$p"
+            work=/tmp/build/$p
+            mkdir -p "$work" && cp -r "packages/$p/." "$work/" && chown -R builder "$work"
+            runuser -u builder -- bash -c "cd '$work' && makepkg --syncdeps --noconfirm --cleanbuild"
+            namcap "$work"/*.pkg.tar.zst || true
+            pacman -U --noconfirm "$work"/*.pkg.tar.zst
+            pacman -Ql "${p}" | head -40
+            echo "::endgroup::"
+          done
+      - name: Use them
+        if: steps.which.outputs.packages != ''
+        run: |
+          for p in ${{ steps.which.outputs.packages }}; do
+            case "$p" in
+              edx-live-weather) edx-weather --version ;;
+              edx-screen-terminal-plus) edx-terminal --version; test -f /usr/lib/edx-screen-terminal-plus/PACKAGED ;;
+              daily-baa-bin) test -x /usr/bin/daily-baa -a -x /usr/bin/daily-baa-terminal; ! ldd /usr/bin/daily-baa | grep "not found" ;;
+            esac
+          done

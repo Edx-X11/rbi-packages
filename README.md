@@ -47,6 +47,9 @@ sudo pacman -S rb-term rb-files rbiscript-bin
 | `gromfetch` | system info at a glance, in C | [Gromfetch](https://github.com/Edx-X11/Gromfetch), from source, tests run |
 | `edx-quill-bin` | EDX Quill, the document editor | [EDX-Quill](https://github.com/Edx-X11/EDX-Quill), the released jar |
 | `rbicrate-bin` | RBI Crate, for `.rbicrate` archives | [rbicrate](https://github.com/Edx-X11/rbicrate), the released jar |
+| `daily-baa-bin` | Daily Baa, the daily sheep puzzle: the app and `daily-baa-terminal` | [Daily-Baa](https://github.com/Edx-X11/Daily-Baa), the released app |
+| `edx-live-weather` | EDX Live Weather's board in the terminal, `edx-weather` | [E_DX-s-weather-script](https://github.com/Edx-X11/E_DX-s-weather-script), the released script |
+| `edx-screen-terminal-plus` | the Minecraft server panel, `edx-terminal`, with a systemd service | [EDX-Screen-Terminal-Plus](https://github.com/Edx-X11/EDX-Screen-Terminal-Plus), the released panel |
 | `edx-rose` | the E_DX Rose palette and its themes, in `/usr/share/edx-rose` | [E_DX-Rose](https://github.com/Edx-X11/E_DX-Rose) |
 | `rbi-kernel` | the RBI Kernel ISO in `/usr/share/rbi-os`, and `rbi-kernel` to boot it in QEMU | [RBI-OS-](https://github.com/Edx-X11/RBI-OS-) |
 
