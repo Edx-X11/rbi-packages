@@ -1,0 +1,27 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+# EDX Live Weather's terminal board (the VRChat board, the Windows app and the browser extensions are
+# on the release page). Releases are tagged weatherboard-<version>.
+_repo=Edx-X11/E_DX-s-weather-script
+_tagprefix=weatherboard-
+pkgname=edx-live-weather
+pkgver=1.1.2
+pkgrel=1
+pkgdesc="EDX Live Weather in the terminal: the VRChat weather board's layout, places and colours (edx-weather)"
+arch=('any')
+url="https://github.com/Edx-X11/E_DX-s-weather-script"
+license=('GPL-3.0-only')
+depends=('python')
+source=("edx-weather-linux-$pkgver.tar.gz::https://github.com/$_repo/releases/download/$_tagprefix$pkgver/edx-weather-linux.tar.gz"
+        "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/$_tagprefix$pkgver/LICENSE")
+sha256sums=('10ba162ef6da49d9edd422d3cf87c8919780cf1f6f22df305c19c3e6ae08c73f'
+            '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
+
+check() {
+    python -m py_compile edx-weather/edx-weather
+}
+
+package() {
+    install -Dm755 edx-weather/edx-weather "$pkgdir/usr/bin/edx-weather"
+    install -Dm644 edx-weather/README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+    install -Dm644 "LICENSE-$pkgver" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

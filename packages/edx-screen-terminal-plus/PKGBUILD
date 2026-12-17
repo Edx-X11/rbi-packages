@@ -1,0 +1,41 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+# The panel from the release's any-os package, run by Arch's own Node.js. A PACKAGED file tells the
+# panel that pacman keeps it up to date, so it doesn't try to replace its own files.
+_repo=Edx-X11/EDX-Screen-Terminal-Plus
+pkgname=edx-screen-terminal-plus
+pkgver=2.2.1
+pkgrel=1
+pkgdesc="E_DX SCREEN TERMINAL PLUS: a web panel for Minecraft servers (Paper and Fabric), in E_DX Rose"
+arch=('any')
+url="https://github.com/Edx-X11/EDX-Screen-Terminal-Plus"
+license=('MIT')
+depends=('nodejs')
+optdepends=('jre-openjdk-headless: to run the Minecraft server itself')
+source=("EDX-Screen-Terminal-Plus-$pkgver-any-os.tar.gz::https://github.com/$_repo/releases/download/v$pkgver/EDX-Screen-Terminal-Plus-$pkgver-any-os.tar.gz"
+        'edx-terminal@.service'
+        'edx-screen-terminal-plus.desktop')
+sha256sums=('1719df421658a44be69062e41ae0e70c3dce9f2aebb05656bfe4cb8962c552a5'
+            '9bfc71e43276c5c40ec85d9b6e2ded5b7cef56497832c6886e6710d4ebbb819c'
+            '84a2f2c882fa0e3c2bd8b41552df13d93bd7fcb1aab2613d51abcbf64b07925e')
+
+check() {
+    cd "EDX-Screen-Terminal-Plus-$pkgver-any-os"
+    node --check bin/edx-terminal.js
+    for f in lib/*.js; do node --check "$f"; done
+}
+
+package() {
+    cd "EDX-Screen-Terminal-Plus-$pkgver-any-os"
+    local dest="$pkgdir/usr/lib/$pkgname"
+    install -dm755 "$dest"
+    cp -r bin lib public package.json README.md "$dest/"
+    [ -f BUILD.json ] && cp BUILD.json "$dest/"
+    printf 'pacman (the RBI packages)\n' > "$dest/PACKAGED"
+    install -dm755 "$pkgdir/usr/bin"
+    printf '%s\n' '#!/bin/sh' "exec node /usr/lib/$pkgname/bin/edx-terminal.js \"\$@\"" > "$pkgdir/usr/bin/edx-terminal"
+    chmod 755 "$pkgdir/usr/bin/edx-terminal"
+    install -Dm644 public/icon.png "$pkgdir/usr/share/pixmaps/$pkgname.png"
+    install -Dm644 "$srcdir/edx-terminal@.service" "$pkgdir/usr/lib/systemd/system/edx-terminal@.service"
+    install -Dm644 "$srcdir/$pkgname.desktop" "$pkgdir/usr/share/applications/$pkgname.desktop"
+    install -Dm644 LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/LICENSE.md"
+}

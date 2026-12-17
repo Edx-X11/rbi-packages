@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- EDX Screen Terminal Plus: a panel screen with a block and a prompt. E_DX Rose, in the same style as the other RBI icons. -->
+  <title>EDX Screen Terminal Plus</title>
+  <rect x="8" y="8" width="240" height="240" rx="28" fill="#160c12"/>
+  <rect x="10" y="10" width="236" height="236" rx="26" fill="none" stroke="#4a2735" stroke-width="4"/>
+  <rect x="40" y="52" width="176" height="128" rx="16" fill="#24131b" stroke="#e7a3ad" stroke-width="12"/>
+  <line x1="100" y1="212" x2="156" y2="212" stroke="#e7a3ad" stroke-width="12" stroke-linecap="round"/>
+  <line x1="128" y1="180" x2="128" y2="210" stroke="#e7a3ad" stroke-width="12"/>
+  <!-- a grass block -->
+  <path d="M 150 86 l 30 15 l -30 15 l -30 -15 z" fill="#8fd6a5"/>
+  <path d="M 120 101 l 30 15 v 34 l -30 -15 z" fill="#c46b78"/>
+  <path d="M 180 101 l -30 15 v 34 l 30 -15 z" fill="#9e475c"/>
+  <!-- the prompt -->
+  <path d="M 64 96 l 18 16 l -18 16" fill="none" stroke="#e7a3ad" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="90" y1="140" x2="108" y2="140" stroke="#c46b78" stroke-width="10" stroke-linecap="round"/>
+</svg>
