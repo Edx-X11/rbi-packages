@@ -1,7 +1,7 @@
 # Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
 _repo=Edx-X11/RBIScript
 pkgname=rbiscript-bin
-pkgver=0.13.5
+pkgver=0.14.6
 pkgrel=1
 pkgdesc="RBIScript, the RBIndustries scripting language: rbis runs scripts, the REPL, and builds bare-metal programs"
 arch=('any')
@@ -15,7 +15,7 @@ provides=('rbiscript' 'rbis')
 conflicts=('rbiscript')
 source=("rbis-$pkgver.jar::https://github.com/$_repo/releases/download/v$pkgver/rbis.jar"
         "LICENSE-$pkgver::https://github.com/$_repo/releases/download/v$pkgver/LICENSE")
-sha256sums=('cd8ff748ef56b45c0b652bd4cbb2ec1cc82508f135db4e9a46048086d9a9350e'
+sha256sums=('4266f5c9e4cc934ef8a6b9dfa3b61a7e7dd437334ed5f78b0c80abc21886de4d'
             '0acec77cf37d39a65ba0cf6ea9961e767bd71413f853820c1d466ce7a37b38ce')
 noextract=("rbis-$pkgver.jar")
 

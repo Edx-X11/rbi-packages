@@ -1,7 +1,7 @@
 # Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
 _repo=Edx-X11/-RB-Term
 pkgname=rb-term
-pkgver=0.1.10
+pkgver=0.1.12
 pkgrel=1
 pkgdesc="A terminal for Linux, Windows and the RBI Kernel, in E_DX Rose: tabs, splits, drop-down and glass"
 arch=('x86_64')
@@ -15,7 +15,7 @@ optdepends=('qemu-system-x86: the RBI Kernel (QEMU) profile'
             'gromfetch: shown when the Shell profile opens')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver-source.tar.gz")
-sha256sums=('15b7be37b7e4c817c0287a1bd09f9c82722f9cfeb6fd10cc27bf5f83bee205f3')
+sha256sums=('b6aaa77e7499e95e681e71d40a63b26f6eae7959271bd93f634582bdf7bfe74b')
 
 build() {
     cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \

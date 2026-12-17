@@ -2,7 +2,7 @@
 # tools/update.py follows the latest release of $_repo; CI fills in the checksums.
 _repo=Edx-X11/RBiPlaneDE
 pkgname=rbiplanede
-pkgver=0.1.15
+pkgver=0.1.16
 pkgrel=1
 pkgdesc="Rose glass for KDE Plasma 6: Global Themes, glass Plasma style, Aero window frames, icons, wallpapers"
 arch=('any')
@@ -15,7 +15,7 @@ optdepends=('sddm: the RBiPlane login screen'
             'qt6-tools: qdbus6, for rbiplane wallpaper'
             'kwin-scripts-krohnkite: tiling with rbiplane tiling on (AUR)')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('1bb897080e8625949e2d0e9d98c2c46fd216aa6aaaa4b454f5436cb653ed0c43')
+sha256sums=('3a9c0ab194f8d5863e63696ff10118291bfb621350368bfd9bbf939d529e1b22')
 
 package() {
     cd "$srcdir/$pkgname-$pkgver"
