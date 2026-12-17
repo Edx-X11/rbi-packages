@@ -18,6 +18,7 @@ sha256sums=('c3f1592c1ba95b6012130009ed420fbf708e804fe475212516ab170d15e7de90'
             '6c1c15ebf764f3e9aaabee1e9aad6499d58da9716471b8ec7f77178976bc7568'
             '7583a756518b4227d5a399fe4a2b5237d058ff6bf5c4fe74e1b7789c030482ac')
 noextract=("Daily-Baa-$pkgver-linux-amd64.deb")
+options=('!debug' '!strip')   # ready-built programs: nothing to strip or split out
 
 package() {
     mkdir -p deb
