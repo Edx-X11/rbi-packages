@@ -8,13 +8,15 @@ arch=('any')
 url="https://os.etworks.xyz/"
 license=('MIT')
 depends=('rbiplanede' 'qt6-tools' 'sddm')
-source=('rbi-first-login' 'rbi-first-login.desktop' 'sddm-rbi-os.conf')
+source=('rbi-first-login' 'rbi-first-login.desktop' 'sddm-rbi-os.conf' 'LICENSE')
 sha256sums=('8c1b39341462d2eb37e2cbd043996085d5f29b1429e5d71ed2db39b4cb94e51c'
             '1e5882d8fe6cfd070e177cf2e6637ee93bdf614400f61aed83018b6f0e3f0767'
-            '06530d5abdc64fc71b79e824f8afe7087c026e02b7daff711420186f6cf8ef0c')
+            '06530d5abdc64fc71b79e824f8afe7087c026e02b7daff711420186f6cf8ef0c'
+            '0448b2edbb79f530064c68a7f18858fedcc3018aa7b5e758b1fd1a46ef60846c')
 
 package() {
     install -Dm755 rbi-first-login "$pkgdir/usr/bin/rbi-first-login"
     install -Dm644 rbi-first-login.desktop "$pkgdir/etc/xdg/autostart/rbi-first-login.desktop"
     install -Dm644 sddm-rbi-os.conf "$pkgdir/etc/sddm.conf.d/10-rbi-os.conf"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
