@@ -1,0 +1,20 @@
+# Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
+# RBI OS's own defaults, installed by the RBI OS installer. Versioned by hand: bump pkgrel when a file changes.
+pkgname=rbi-os-settings
+pkgver=0.1
+pkgrel=1
+pkgdesc="RBI OS defaults: RBiPlaneDE switched on at each person's first login, and the RBiPlane login screen"
+arch=('any')
+url="https://os.etworks.xyz/"
+license=('MIT')
+depends=('rbiplanede' 'qt6-tools' 'sddm')
+source=('rbi-first-login' 'rbi-first-login.desktop' 'sddm-rbi-os.conf')
+sha256sums=('8c1b39341462d2eb37e2cbd043996085d5f29b1429e5d71ed2db39b4cb94e51c'
+            '1e5882d8fe6cfd070e177cf2e6637ee93bdf614400f61aed83018b6f0e3f0767'
+            '06530d5abdc64fc71b79e824f8afe7087c026e02b7daff711420186f6cf8ef0c')
+
+package() {
+    install -Dm755 rbi-first-login "$pkgdir/usr/bin/rbi-first-login"
+    install -Dm644 rbi-first-login.desktop "$pkgdir/etc/xdg/autostart/rbi-first-login.desktop"
+    install -Dm644 sddm-rbi-os.conf "$pkgdir/etc/sddm.conf.d/10-rbi-os.conf"
+}

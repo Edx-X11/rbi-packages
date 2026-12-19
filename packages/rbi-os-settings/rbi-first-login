@@ -1,0 +1,16 @@
+#!/bin/sh
+# RBI OS: the first time someone logs in to Plasma, switch on RBiPlaneDE (Rose by night, Rose Dawn by day,
+# with its taskbar) and its dynamic wallpaper, which fades through dawn, day, dusk and night.
+# Runs once per person, from /etc/xdg/autostart. To run it again: rbi-first-login --again
+marker="${XDG_CONFIG_HOME:-$HOME/.config}/rbi-os/first-login.done"
+if [ "${1:-}" = "--again" ]; then rm -f "$marker"; fi
+[ -e "$marker" ] && exit 0
+command -v rbiplane >/dev/null || exit 0
+# let Plasma's shell start first: rbiplane talks to it over D-Bus
+sleep "${RBI_FIRST_LOGIN_DELAY:-4}"
+if rbiplane apply auto --layout && rbiplane wallpaper panes --dynamic; then
+    mkdir -p "$(dirname "$marker")" && touch "$marker"
+    logger -t rbi-first-login "RBiPlaneDE is on for $(id -un)" 2>/dev/null || true
+else
+    logger -t rbi-first-login "couldn't switch RBiPlaneDE on for $(id -un); it tries again next login" 2>/dev/null || true
+fi

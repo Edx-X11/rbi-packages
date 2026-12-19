@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=RBI OS first login
+Comment=Switches on RBiPlaneDE and its wallpaper the first time you log in
+Exec=/usr/bin/rbi-first-login
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2
