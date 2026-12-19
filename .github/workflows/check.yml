@@ -61,5 +61,16 @@ jobs:
               edx-live-weather) edx-weather --version ;;
               edx-screen-terminal-plus) edx-terminal --version; test -f /usr/lib/edx-screen-terminal-plus/PACKAGED ;;
               daily-baa-bin) test -x /usr/bin/daily-baa -a -x /usr/bin/daily-baa-terminal; ! ldd /usr/bin/daily-baa | grep "not found" ;;
+              rbi-os-settings)
+                grep -q '^Current=rbiplane$' /etc/sddm.conf.d/10-rbi-os.conf
+                test -d /usr/share/sddm/themes/rbiplane
+                grep -q '^Exec=/usr/bin/rbi-first-login$' /etc/xdg/autostart/rbi-first-login.desktop
+                # first login: it runs rbiplane once, and not again (a stand-in rbiplane records the calls)
+                mkdir -p /tmp/fl/bin /tmp/fl/home
+                printf '#!/bin/sh\necho "$*" >> /tmp/fl/calls\n' > /tmp/fl/bin/rbiplane && chmod +x /tmp/fl/bin/rbiplane
+                for i in 1 2; do HOME=/tmp/fl/home PATH=/tmp/fl/bin:$PATH RBI_FIRST_LOGIN_DELAY=0 rbi-first-login; done
+                test "$(cat /tmp/fl/calls)" = "$(printf 'apply auto --layout\nwallpaper panes --dynamic')"
+                test -e /tmp/fl/home/.config/rbi-os/first-login.done
+                echo "rbi-first-login switched RBiPlaneDE on once" ;;
             esac
           done

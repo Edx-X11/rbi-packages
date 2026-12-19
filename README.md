@@ -51,6 +51,7 @@ sudo pacman -S rb-term rb-files rbiscript-bin
 | `edx-live-weather` | EDX Live Weather's board in the terminal, `edx-weather` | [E_DX-s-weather-script](https://github.com/Edx-X11/E_DX-s-weather-script), the released script |
 | `edx-screen-terminal-plus` | the Minecraft server panel, `edx-terminal`, with a systemd service | [EDX-Screen-Terminal-Plus](https://github.com/Edx-X11/EDX-Screen-Terminal-Plus), the released panel |
 | `edx-rose` | the E_DX Rose palette and its themes, in `/usr/share/edx-rose` | [E_DX-Rose](https://github.com/Edx-X11/E_DX-Rose) |
+| `rbi-os-settings` | RBI OS's defaults: RBiPlaneDE switched on at each person's first login, and the RBiPlane login screen. The RBI OS installer adds it; you don't need it on another Arch or CachyOS system | this repository |
 | `rbi-kernel` | the RBI Kernel ISO in `/usr/share/rbi-os`, and `rbi-kernel` to boot it in QEMU | [RBI-OS-](https://github.com/Edx-X11/RBI-OS-) |
 
 ## How it works
