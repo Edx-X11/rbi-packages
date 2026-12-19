@@ -18,7 +18,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/releases/download/v$
 sha256sums=('abf54f5f78c5296631a71e47e7fab26bc4d3c73fa32917f1b0dc2cf59c1d9965')
 
 build() {
-    cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+    cmake -S "$pkgname-$pkgver" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DRBFILES_PACKAGED=pacman \
         -DRBFILES_VERSION="$pkgver" -DRBFILES_BUILD_TESTS=ON
     cmake --build build
 }
