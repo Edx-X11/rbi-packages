@@ -1,7 +1,7 @@
 # Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
 _repo=Edx-X11/RBI-OS-
 pkgname=rbi-kernel
-pkgver=0.1.5
+pkgver=0.1.6
 pkgrel=1
 pkgdesc="The RBI Kernel, a kernel written in RBIScript, as a bootable ISO for QEMU, RB-Term and real PCs"
 arch=('any')
@@ -11,7 +11,7 @@ optdepends=('qemu-system-x86: boot it (rb-term has a profile for this)'
             'edk2-ovmf: boot it with UEFI firmware')
 source=("rbi-kernel-$pkgver.iso::https://github.com/$_repo/releases/download/v$pkgver/rbi-kernel.iso"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
-sha256sums=('2b2f14a265f630ad95edd7de451835f5f670eefe51ee6513af7ab75589519b28'
+sha256sums=('79be479ea94dcc8bfa77d5f5cf44edb35561d6c018085dc65d7d410a59dd639a'
             '0acec77cf37d39a65ba0cf6ea9961e767bd71413f853820c1d466ce7a37b38ce')
 noextract=("rbi-kernel-$pkgver.iso")
 
