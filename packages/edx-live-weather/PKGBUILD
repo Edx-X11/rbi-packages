@@ -4,7 +4,7 @@
 _repo=Edx-X11/E_DX-s-weather-script
 _tagprefix=weatherboard-
 pkgname=edx-live-weather
-pkgver=1.1.2
+pkgver=1.2.0
 pkgrel=1
 pkgdesc="EDX Live Weather in the terminal: the VRChat weather board's layout, places and colours (edx-weather)"
 arch=('any')
@@ -13,7 +13,7 @@ license=('GPL-3.0-only')
 depends=('python')
 source=("edx-weather-linux-$pkgver.tar.gz::https://github.com/$_repo/releases/download/$_tagprefix$pkgver/edx-weather-linux.tar.gz"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/$_tagprefix$pkgver/LICENSE")
-sha256sums=('10ba162ef6da49d9edd422d3cf87c8919780cf1f6f22df305c19c3e6ae08c73f'
+sha256sums=('758cb9122106658485812ed6e0a4075658e1cf8acd66a4cf9de5b3b0634bdef9'
             '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986')
 
 check() {

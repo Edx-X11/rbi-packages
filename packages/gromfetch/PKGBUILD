@@ -2,7 +2,7 @@
 _repo=Edx-X11/Gromfetch
 _tagprefix=gromfetchv
 pkgname=gromfetch
-pkgver=1.1
+pkgver=1.2.1
 pkgrel=1
 pkgdesc="A fast system info fetch in C, with the RBIndustries look"
 arch=('x86_64')
@@ -12,7 +12,7 @@ depends=('glibc')
 makedepends=('cmake')
 options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/$_repo/archive/refs/tags/$_tagprefix$pkgver.tar.gz")
-sha256sums=('6f883bd06e87ce002ae437a04c2cbaba68e99a04a6c2203b7432cfff8d2fc424')
+sha256sums=('15aaf555601bd8268eb4405ebc7520b75bf4d7147fe75a00f9376695a764fe5a')
 
 build() {
     cmake -S "Gromfetch-$_tagprefix$pkgver" -B build -DCMAKE_BUILD_TYPE=Release

@@ -1,7 +1,7 @@
 # Maintainer: Maddie/Matta (E_DX) <142403504+Edx-X11@users.noreply.github.com>
 _repo=Edx-X11/EDX-Quill
 pkgname=edx-quill-bin
-pkgver=1.1.15
+pkgver=1.1.19
 pkgrel=1
 pkgdesc="EDX Quill: a document editor for Word .docx and .doc, text and JSON, in E_DX Rose"
 arch=('any')
@@ -14,7 +14,7 @@ source=("edx-quill-$pkgver.jar::https://github.com/$_repo/releases/download/v$pk
         "edx-quill-$pkgver.desktop::https://raw.githubusercontent.com/$_repo/v$pkgver/packaging/linux/edx-quill.desktop"
         "edx-quill-$pkgver.png::https://raw.githubusercontent.com/$_repo/v$pkgver/docs/edx-quill-icon.png"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/$_repo/v$pkgver/LICENSE")
-sha256sums=('c7516ec684777b18ebb23f0c63968b283a5b2792a400144dec6784e52c78dedd'
+sha256sums=('2c12bd7e172fa9747efae3cb976a6f3603e13c9a97736fdb30b28bc9b2c9b16e'
             'c86b19faa07518dd9060cc07734c6f3824d5eb1fa01f915c870575200db38c05'
             '81a6c45f44c6e52e7f7a81e1c6e915a6271d17d643ad1a33ce342da381f6ae20'
             '7583a756518b4227d5a399fe4a2b5237d058ff6bf5c4fe74e1b7789c030482ac')
